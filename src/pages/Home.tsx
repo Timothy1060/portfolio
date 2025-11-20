@@ -1,49 +1,90 @@
 import { Link } from "react-router-dom";
 
-const projects = [
-  {
-    id: "4",
-    type: "Website",
-    title: "Sendvoy.com",
-    link: "https://sendvoy.com/",
-  },
+interface IProject {
+  id: string;
+  type: string;
+  title: string;
+  link: string;
+  description: string;
+}
+
+const projects: IProject[] = [
   {
     id: "5",
     type: "Webapp",
-    title: "Social Data Network",
-    link: "https://www.socialdatanetwork.com/",
+    title: "Wordulus",
+    link: "https://wordulus.vercel.app/",
+    description:
+      "A word game that challenges your vocabulary and spelling skills. Play solo or compete with friends to see who can score the highest by guessing words from definitions.",
   },
   {
     id: "6",
     type: "Android app",
     title: "Deychop for customers",
     link: "https://play.google.com/store/apps/details?id=com.deychopuser.app",
+    description:
+      "An app that connects customers with local food vendors, allowing them to order food and have it delivered to their doorstep. It features a user-friendly interface and real-time order tracking.",
   },
   {
     id: "7",
     type: "Website",
     title: "Portfolio and Blog",
-    link: "https://www.adetolajide.com.ng/",
+    link: "https://adetolajide.com.ng/",
+    description:
+      "A personal portfolio and blog website showcasing projects, skills, and experiences. It serves as a platform to share insights on project management trends.",
   },
   {
     id: "9",
     type: "Android app",
     title: "Deychop for Vendors",
     link: "https://play.google.com/store/apps/details?id=com.deychopvendor.app",
+    description:
+      "An app designed for food vendors to manage their orders, track deliveries, and interact with customers. It provides tools for efficient order management and customer communication.",
   },
   {
     id: "10",
     type: "Android app",
     title: "Deychop for Riders",
     link: "https://play.google.com/store/apps/details?id=com.deychoprider.app",
+    description:
+      "An app for delivery riders to receive and manage food delivery orders. It includes features for route optimization and order tracking, enhancing the delivery process.",
   },
-  // {
-  //   id: "8",
-  //   type: "Website",
-  //   title: "Malcaire consulting",
-  //   link: "https://www.malcaireconsulting.com/",
-  // },
+  {
+    id: "8",
+    type: "Website",
+    title: "Malcaire consulting",
+    link: "https://malcaireconsulting.com/",
+    description:
+      "A consulting firm website that provides information about their services, expertise, and contact details. It serves as a professional online presence for the firm.",
+  },
 ];
+
+const ProjectItem = ({ item }: { item: IProject }) => {
+  return (
+    <Link
+      key={item?.title}
+      to={item?.link}
+      target="_blank"
+      className="bg-slate-700/40 backdrop-blur-lg rounded-2xl p-6 
+                       shadow-lg hover:shadow-2xl hover:-translate-y-1 
+                       transition-all border border-slate-600/30 basis-[100%] md:basis-[49%] min-h-[300px]"
+    >
+      <img
+        src={"/app-bg.png"}
+        alt={item?.title}
+        className="rounded-xl mb-4 h-40 w-full object-contain"
+      />
+
+      <span className="text-xs uppercase tracking-wide text-indigo-300">
+        {item?.type}
+      </span>
+
+      <h2 className="text-xl font-semibold text-white mt-1">{item?.title}</h2>
+
+      <p className="text-slate-300 text-sm mt-2">{item?.description}</p>
+    </Link>
+  );
+};
 
 const Home = () => {
   return (
@@ -70,12 +111,6 @@ const Home = () => {
         </p>
 
         <div className="flex gap-x-4 lg:gap-x-8 items-center mt-6">
-          {/* <a
-            href="/#project"
-            className="text-sm lg:text-base px-5 lg:px-7 py-3 font-bold bg-custom-blue text-custom-black rounded-3xl"
-          >
-            View Projects
-          </a> */}
           <a
             href="/#project"
             className="text-sm lg:text-base pb-2 font-bold text-custom-blue border-b-2 border-b-custom-blue"
@@ -106,22 +141,7 @@ const Home = () => {
 
         <div className="flex gap-5 flex-wrap">
           {projects.map((item) => (
-            <Link
-              to={item.link}
-              target="_blank"
-              key={item.id}
-              className="bg-slate-50 bg-opacity-25 hover:bg-opacity-35 gap-x-4 lg:gap-x-16 pr-4 cursor-pointer basis-[100%] lg:basis-[49%] h-[150px] flex items-center rounded-xl"
-            >
-              <img
-                src="/app-bg.png"
-                className="w-[40%] h-auto lg:h-[90%] lg:w-auto opacity-75"
-                alt="icon"
-              />
-              <div className="self-center">
-                <p className="text-xs">{item.type}</p>
-                <p className="text-base lg:text-xl font-medium">{item.title}</p>
-              </div>
-            </Link>
+            <ProjectItem key={item?.id} item={item} />
           ))}
         </div>
       </section>
