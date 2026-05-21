@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
 interface IProject {
-  id: string;
   type: string;
   title: string;
   link: string;
@@ -10,7 +9,18 @@ interface IProject {
 
 const projects: IProject[] = [
   {
-    id: "5",
+    type: "IOS app",
+    title: "Swipe25",
+    link: "https://apps.apple.com/app/swipe25/id6759017646",
+    description: "A marketplace for services",
+  },
+  {
+    type: "Android app",
+    title: "Swipe25",
+    link: "https://play.google.com/store/apps/details?id=com.swipe25",
+    description: "A marketplace for services",
+  },
+  {
     type: "Webapp",
     title: "Wordulus",
     link: "https://wordulus.vercel.app/",
@@ -18,7 +28,6 @@ const projects: IProject[] = [
       "A word game that challenges your vocabulary and spelling skills. Play solo or compete with friends to see who can score the highest by guessing words from definitions.",
   },
   {
-    id: "6",
     type: "Android app",
     title: "Deychop for customers",
     link: "https://play.google.com/store/apps/details?id=com.deychopuser.app",
@@ -26,7 +35,6 @@ const projects: IProject[] = [
       "An app that connects customers with local food vendors, allowing them to order food and have it delivered to their doorstep. It features a user-friendly interface and real-time order tracking.",
   },
   {
-    id: "7",
     type: "Website",
     title: "Portfolio and Blog",
     link: "https://adetolajide.com.ng/",
@@ -34,7 +42,6 @@ const projects: IProject[] = [
       "A personal portfolio and blog website showcasing projects, skills, and experiences. It serves as a platform to share insights on project management trends.",
   },
   {
-    id: "9",
     type: "Android app",
     title: "Deychop for Vendors",
     link: "https://play.google.com/store/apps/details?id=com.deychopvendor.app",
@@ -42,7 +49,6 @@ const projects: IProject[] = [
       "An app designed for food vendors to manage their orders, track deliveries, and interact with customers. It provides tools for efficient order management and customer communication.",
   },
   {
-    id: "10",
     type: "Android app",
     title: "Deychop for Riders",
     link: "https://play.google.com/store/apps/details?id=com.deychoprider.app",
@@ -50,7 +56,6 @@ const projects: IProject[] = [
       "An app for delivery riders to receive and manage food delivery orders. It includes features for route optimization and order tracking, enhancing the delivery process.",
   },
   {
-    id: "8",
     type: "Website",
     title: "Malcaire consulting",
     link: "https://malcaireconsulting.com/",
@@ -141,7 +146,7 @@ const Home = () => {
 
         <div className="flex gap-5 flex-wrap">
           {projects.map((item) => (
-            <ProjectItem key={item?.id} item={item} />
+            <ProjectItem key={item?.title} item={item} />
           ))}
         </div>
       </section>
