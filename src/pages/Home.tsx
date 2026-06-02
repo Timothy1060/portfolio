@@ -9,6 +9,13 @@ interface IProject {
 
 const projects: IProject[] = [
   {
+    type: "Website",
+    title: "Hotchson",
+    link: "https://hotchson.com",
+    description:
+      "A consulting firm website that provides information about their services, expertise, and contact details. It serves as a professional online presence for the firm.",
+  },
+  {
     type: "IOS app",
     title: "Swipe25",
     link: "https://apps.apple.com/app/swipe25/id6759017646",
@@ -141,7 +148,7 @@ const Home = () => {
 
       <section id="project" className="py-20 padding-x">
         <p className="text-center mb-12 text-4xl lg:text-6xl uppercase font-bold">
-          Projects
+          Projects ({projects?.length})
         </p>
 
         <div className="flex gap-5 flex-wrap">
