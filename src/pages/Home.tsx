@@ -75,7 +75,7 @@ const projects: IProject[] = [
     link: "https://www.palmstouch.de/",
     description:
       "A Spa website that provides information about their services, expertise, and contact details. It serves as a professional online presence for the business.",
-  },
+  }
 ];
 
 const ProjectItem = ({ item }: { item: IProject }) => {
