@@ -69,6 +69,13 @@ const projects: IProject[] = [
     description:
       "A consulting firm website that provides information about their services, expertise, and contact details. It serves as a professional online presence for the firm.",
   },
+   {
+    type: "Website",
+    title: "Palmstouch",
+    link: "https://www.palmstouch.de/",
+    description:
+      "A Spa website that provides information about their services, expertise, and contact details. It serves as a professional online presence for the business.",
+  },
 ];
 
 const ProjectItem = ({ item }: { item: IProject }) => {
